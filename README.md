@@ -25,23 +25,114 @@ If you are the original author of the base notebook/approach this project was ad
 - Python, pandas, scikit-learn
 - matplotlib / seaborn (EDA & visualization)
 
-## Project Structure
-
-```
-├── waf.csv                # merged, cleaned dataset
-├── EDA.py                 # merges individual attack datasets into waf.csv
-├── edit.py                # label normalization / cleanup utilities
-├── show_data.py           # dataset distribution inspection
-├── train.py                # model training script
-└── ui/                     # custom web interface
-```
-
 ## How It Works
 
 1. Individual attack-type datasets (SQLi, XSS, SSTI, LFI, Shell, NoSQL, CRLF) are merged and cleaned (`EDA.py`).
 2. Labels are normalized (`edit.py`).
 3. A TF-IDF + Logistic Regression pipeline is trained on the merged dataset (`train.py`).
-4. The trained model is saved (`waf_model.sav`) and served through the custom UI for real-time payload classification.
+4. The trained model is saved (`waf_model.sav`) and served through the custom web application for real-time payload classification.
+
+## Team
+
+This is a graduation project built by a multi-track team. Each member owned a self-contained module (see [Project Structure](#project-structure) below).
+
+### 🔴 Cyber Security Track
+| Name | Folder | Responsibility |
+|---|---|---|
+| Ahmed | `Ahmed_Cyber` | WAF Core Engine + 15 OWASP Detection Rules |
+| Tahseen | `Tahseen_Cyber` | Rate Limiting + IP Firewall + Blacklist |
+| Yousef | `Yousef_Cyber` | VirusTotal API + Telegram Alerts + Logs |
+
+### 🤖 AI Track
+| Name | Folder | Responsibility |
+|---|---|---|
+| **Menna Elzayat** | `Menna_AI` | **ML Model Training (TF-IDF + Logistic Regression)** |
+| Noran | `Noran_AI` | Dataset + Sanity Check + False Positive Reduction |
+
+### ⚙️ Backend Track
+| Name | Folder | Responsibility |
+|---|---|---|
+| Sandy | `Sandy_Backend` | Flask Routes + Auth + Session Management |
+| Moaz | `Moaz_Backend` | Database (SQLite) + Settings + Export Logs |
+
+### 🎨 Frontend Track
+| Name | Folder | Responsibility |
+|---|---|---|
+| Shahd | `Shahd_Frontend` | Dashboard + WAF Test Page + Base Template |
+| Malak | `Malak_Frontend` | Login + All Pages + CSS + JS |
+
+## Project Structure
+
+```
+WAF_Team_Project/
+│
+├── Ahmed_Cyber/
+│   ├── README.md
+│   ├── app.py
+│   └── my_code/
+│       └── detection_engine.py     ← 15 OWASP rules + before_request
+│
+├── Tahseen_Cyber/
+│   ├── README.md
+│   ├── blacklist.txt
+│   ├── trusted_ips.txt
+│   ├── attacker_log.csv
+│   └── my_code/
+│       └── rate_limit_firewall.py  ← Config + block/unblock + rate limit
+│
+├── Yousef_Cyber/
+│   ├── README.md
+│   ├── security.log
+│   ├── attack_log.csv
+│   └── my_code/
+│       └── vt_telegram_logs.py     ← VirusTotal + Telegram + log routes
+│
+├── Menna_AI/                         ← Menna Elzayat's module
+│   ├── README.md
+│   ├── waf_model.sav
+│   └── my_code/
+│       └── model_training.py        ← Pipeline + TF-IDF + LR + evaluation
+│
+├── Noran_AI/
+│   ├── README.md
+│   ├── attack_log.csv
+│   └── my_code/
+│       └── dataset_sanity_check.py  ← Training data + sanity check logic
+│
+├── Sandy_Backend/
+│   ├── README.md
+│   ├── app.py
+│   ├── users.db
+│   └── my_code/
+│       └── auth_routes.py           ← login/logout/session/decorators
+│
+├── Moaz_Backend/
+│   ├── README.md
+│   ├── users.db
+│   └── my_code/
+│       └── db_settings_export.py    ← init_db + settings + export + delete
+│
+├── Shahd_Frontend/
+│   ├── README.md
+│   └── templates/
+│       ├── base.html
+│       ├── dashboard.html
+│       └── waf_test.html
+│
+└── Malak_Frontend/
+    ├── README.md
+    ├── templates/
+    │   ├── login.html
+    │   ├── blacklist.html
+    │   ├── trusted.html
+    │   ├── check_ip.html
+    │   ├── settings.html
+    │   └── manage_users.html
+    └── static/
+        ├── style.css
+        ├── main.js
+        └── logo.png
+```
 
 ## Disclaimer
 
