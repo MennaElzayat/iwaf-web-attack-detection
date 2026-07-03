@@ -1,0 +1,23 @@
+# Large dataset files (too large for GitHub)
+datasets/final.csv
+datasets/waf.csv
+datasets/lfi_dataset.csv
+datasets/sqli_dataset.csv
+datasets/xss_dataset.csv
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+*.log
+IWAF/security.log
+IWAF/attack_log.csv
+IWAF/attacker_log.csv
+
+# Database
+IWAF/users.db
+
+# Trained model (large binary)
+IWAF/waf_model.sav
